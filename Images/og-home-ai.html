@@ -30,13 +30,11 @@
   .wrap { position: absolute; inset: 0; padding: 64px 70px 0 70px; }
 
   .brand { display: flex; align-items: center; gap: 18px; }
-  .tile {
-    width: 52px; height: 52px; border-radius: 12px; background: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900; font-size: 27px; letter-spacing: -1px;
-    color: #102a43;
+  /* the real Mau Consulting icon; the ring keeps its navy tile visible on the navy card */
+  .logo {
+    width: 58px; height: 58px; display: block; border-radius: 13px;
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.3), 0 8px 20px rgba(4, 14, 28, 0.45);
   }
-  .tile span { color: #ec6249; }
   .name { font-weight: 700; font-size: 25px; letter-spacing: 5px; }
 
   h1 {
@@ -48,7 +46,7 @@
   h1 span { color: #ec6249; }
 
   .sub {
-    margin-top: 26px; width: 600px;
+    margin-top: 26px; width: 560px;
     font-size: 26px; line-height: 1.38; color: #a9bdd6;
   }
 
@@ -56,38 +54,69 @@
   .foot b { color: #fff; font-weight: 700; }
   .foot i { font-style: normal; margin: 0 12px; opacity: 0.7; }
 
-  /* right: a queue of requests, most of them already handled */
+  /* right: a customer inbox where most requests are already handled */
+  .glow {
+    position: absolute; right: -40px; top: 90px; width: 560px; height: 460px;
+    background: radial-gradient(closest-side, rgba(236, 98, 73, 0.20), transparent 72%);
+  }
   .panel {
-    position: absolute; right: 70px; top: 176px;
-    width: 340px; border-radius: 18px; background: #fff; overflow: hidden;
-    box-shadow: 0 30px 60px rgba(4, 14, 28, 0.45);
+    position: absolute; right: 62px; top: 112px;
+    width: 388px; border-radius: 22px; background: #fff; overflow: hidden;
+    box-shadow: 0 36px 70px rgba(4, 14, 28, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    color: #102a43;
   }
-  .bar { height: 40px; background: #eef2f7; display: flex; align-items: center; gap: 9px; padding-left: 18px; }
-  .bar u { width: 11px; height: 11px; border-radius: 50%; background: #cbd6e4; display: block; }
-  .bar u:first-child { background: #ec6249; }
-  .rows { padding: 18px 20px 22px; display: grid; gap: 12px; }
+  .head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px 14px; border-bottom: 1px solid #e8edf3;
+  }
+  .head b { font-size: 17px; font-weight: 700; letter-spacing: -0.1px; }
+  .live {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12.5px; font-weight: 600; color: #b63b28;
+    background: #fde8e3; border-radius: 999px; padding: 5px 11px 6px;
+  }
+  .live u { width: 7px; height: 7px; border-radius: 50%; background: #ec6249; display: block; }
+  .rows { padding: 12px 14px 16px; display: grid; gap: 8px; }
   .row {
-    display: flex; align-items: center; gap: 14px;
-    background: #f3f6fa; border-radius: 12px; padding: 13px 14px;
+    display: flex; align-items: center; gap: 13px;
+    border-radius: 14px; padding: 11px 12px; background: #f6f8fb;
   }
-  .row .dot { width: 30px; height: 30px; border-radius: 50%; background: #dbe4ef; flex: none; }
-  .row .lines { flex: 1; display: grid; gap: 7px; }
-  .row .lines s { display: block; height: 8px; border-radius: 4px; background: #d5dfeb; }
-  .row .lines s:last-child { width: 62%; background: #e1e8f1; }
-  .badge {
-    width: 30px; height: 30px; border-radius: 50%; flex: none;
+  .ico {
+    width: 38px; height: 38px; border-radius: 11px; flex: none;
     display: flex; align-items: center; justify-content: center;
-    background: #ec6249;
+    background: #fde8e3; color: #d94a33;
   }
-  .badge svg { width: 16px; height: 16px; }
-  .row.person { background: #fff; outline: 2px dashed #cbd6e4; outline-offset: -2px; }
+  .ico svg { width: 19px; height: 19px; }
+  .txt { flex: 1; min-width: 0; }
+  .txt b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+  .txt i { display: block; font-style: normal; font-size: 13px; color: #6b7f96; line-height: 1.3; margin-top: 1px; }
+  .badge {
+    width: 26px; height: 26px; border-radius: 50%; flex: none;
+    display: flex; align-items: center; justify-content: center; background: #ec6249;
+  }
+  .badge svg { width: 14px; height: 14px; }
+  .row.person { background: #fff; box-shadow: inset 0 0 0 1.5px #c9d5e3; }
+  .row.person .ico { background: #e6edf5; color: #102a43; }
   .row.person .badge { background: #102a43; }
+
+  /* floating result badge, overlapping the panel's lower left corner */
+  .stat {
+    position: absolute; right: 236px; top: 448px;
+    display: flex; align-items: center; gap: 14px;
+    background: #0b1c30; border-radius: 18px; padding: 13px 20px 15px 18px;
+    box-shadow: 0 22px 44px rgba(3, 10, 20, 0.6), 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+  }
+  .stat b {
+    font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900;
+    font-size: 46px; line-height: 1; letter-spacing: -1.5px; color: #ec6249;
+  }
+  .stat span { font-size: 15.5px; line-height: 1.28; color: #dbe6f3; font-weight: 600; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="brand">
-      <div class="tile">M<span>i</span></div>
+      <img class="logo" src="mau-consulting-favicon-navy-coral-transparent-filled-512.png" alt="">
       <div class="name">MAU CONSULTING</div>
     </div>
 
@@ -96,19 +125,17 @@
 
     <div class="foot"><b>mauops.com</b><i>&middot;</i>Albany, Schenectady &amp; the Capital Region, NY</div>
 
+    <div class="glow" aria-hidden="true"></div>
     <div class="panel" aria-hidden="true">
-      <div class="bar"><u></u><u></u><u></u></div>
+      <div class="head"><b>Customer inbox</b><div class="live"><u></u>AI agent on</div></div>
       <div class="rows">
-        <div class="row"><div class="dot"></div><div class="lines"><s></s><s></s></div>
-          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l2.9 2.9 6.1-6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="row"><div class="dot"></div><div class="lines"><s></s><s></s></div>
-          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l2.9 2.9 6.1-6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="row"><div class="dot"></div><div class="lines"><s></s><s></s></div>
-          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l2.9 2.9 6.1-6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="row person"><div class="dot"></div><div class="lines"><s></s><s></s></div>
-          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.4" r="2.6" fill="#fff"/><path d="M2.9 13.6c.5-2.7 2.6-4.1 5.1-4.1s4.6 1.4 5.1 4.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="row"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div><div class="txt"><b>Order status question</b><i>Answered and closed</i></div><div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.6 8.4l2.8 2.8 6-6.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="row"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8.5h5M9.5 12.5h5"/></svg></div><div class="txt"><b>Receipt attached</b><i>Checked and approved</i></div><div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.6 8.4l2.8 2.8 6-6.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="row"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div class="txt"><b>Reschedule request</b><i>Answered and closed</i></div><div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.6 8.4l2.8 2.8 6-6.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="row person"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1-4.4A7.5 7.5 0 1 1 20 12.5z"/><path d="M9.5 12.5h.01M12.5 12.5h.01M15.5 12.5h.01"/></svg></div><div class="txt"><b>Unusual request</b><i>Sent to a person</i></div><div class="badge"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.4" r="2.5" fill="#fff"/><path d="M3.1 13.4c.5-2.6 2.5-3.9 4.9-3.9s4.4 1.3 4.9 3.9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div>
       </div>
     </div>
+    <div class="stat" aria-hidden="true"><b>76%</b><span>handled with<br>no human touch</span></div>
   </div>
 </body>
 </html>
