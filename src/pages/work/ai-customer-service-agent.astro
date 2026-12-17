@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+
+const title = 'AI Customer Service Agent Case Study: 68% to 76% Automated';
+const description = 'How a narrowly scoped AI agent came to handle most of a customer service queue on its own for less than a dollar a month, and what kept it safe to run.';
+const published = 'December 17, 2026';
+
+const stats = [
+  { value: '68%', label: 'of cases handled start to finish in its first five weeks' },
+  { value: '76%', label: 'later, in a month with about 2,900 cases' },
+  { value: '93%', label: 'of the cases it closes stay closed' },
+  { value: 'Under $1', label: 'a month to run' },
+];
+
+const steps = [
+  'Reads the message and sorts it into one of about sixteen specific request types.',
+  'Reads any receipt that came with it: the retailer, the condition, and the price.',
+  'Writes two short lines of personalization into a reply template a person wrote.',
+  'Sends the reply and closes the case, but only when it clears a hard confidence threshold.',
+  'Hands anything unclear, or anything consequential, to a person.',
+];
+
+const safeguards = [
+  {
+    title: 'Reading is separate from deciding.',
+    body: 'When a customer sends a receipt, one model reads what is visible and is told it is not deciding anything. Plain code then applies the policy and makes the call. A misread fact cannot turn into a wrong action on its own.',
+  },
+  {
+    title: 'It started switched off.',
+    body: 'The agent ran in shadow mode first, making its calls silently while I compared them to what the team actually did. It was only allowed to act once those calls held up.',
+  },
+  {
+    title: 'Every action explains itself.',
+    body: 'Each thing the agent does leaves a comment saying what it did and why, so anyone can check a case after the fact.',
+  },
+  {
+    title: 'There is a kill switch.',
+    body: 'One setting shuts the whole thing off.',
+  },
+];
+
+const results = [
+  '93% of the cases it closes stay closed.',
+  'Fewer than 5% ever need a person to step in behind it.',
+  'Most cases are resolved in seconds.',
+  'It costs less than a dollar a month to run, which works out to less than a tenth of a cent per case.',
+  'The customer service team went from six people to three while response times improved.',
+];
+
+const articleSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "An AI agent that handles most of a customer service queue on its own",
+  "description": description,
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Person",
+    "name": "William Mau",
+    "url": "https://mauops.com/about/",
+    "sameAs": "https://www.linkedin.com/in/will-mau/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mau Consulting",
+    "logo": { "@type": "ImageObject", "url": "https://mauops.com/mau-consulting-favicon-navy-coral-transparent-filled-512.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mauops.com/work/ai-customer-service-agent/" }
+});
+---
+
+<BaseLayout
+  title={title}
+  brandSuffix={false}
+  description={description}
+  ogType="article"
+  publishedTime="2026-12-17T00:00:00-05:00"
+  pageLabel="AI Customer Service Agent Case Study"
+>
+  <Header />
+  <script type="application/ld+json" set:html={articleSchema} />
+
+  <main>
+    <article class="bg-white dark:bg-gray-950">
+      <!-- Header -->
+      <div class="bg-gradient-to-b from-stone-50 to-white dark:from-gray-900 dark:to-gray-950">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-8">
+          <div class="max-w-3xl mx-auto">
+            <a href="/work/" class="text-sm font-medium text-accent-600 dark:text-accent-400 hover:underline underline-offset-2 inline-flex items-center gap-1.5 mb-6">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+              All work
+            </a>
+            <p class="text-sm font-semibold uppercase tracking-wide text-accent-600 dark:text-accent-400 mb-3">Case study</p>
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-navy-900 dark:text-white mb-5 leading-[1.1]">
+              An AI agent that handles most of a customer service queue on its own
+            </h1>
+            <p class="text-xl text-stone-600 dark:text-stone-300 leading-relaxed mb-5">
+              It sorts each email, checks the receipt, replies from a template a person wrote, and closes the routine cases. Everything else goes to a human.
+            </p>
+            <p class="text-base text-stone-500 dark:text-stone-400">
+              By <a href="/about/" class="font-medium text-navy-700 dark:text-stone-200 hover:text-accent-600 dark:hover:text-accent-400 hover:underline underline-offset-2">William Mau</a> &middot; {published} &middot; 4 minute read
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Numbers -->
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div class="max-w-3xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {stats.map((stat) => (
+            <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-900/60 p-5">
+              <div class="text-3xl font-bold text-accent-600 dark:text-accent-400 tabular-nums leading-tight">{stat.value}</div>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-2 leading-snug">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <div class="max-w-3xl mx-auto text-lg text-stone-700 dark:text-stone-300 leading-relaxed space-y-6">
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white pt-2">The situation</h2>
+          <p>
+            A six-person customer service team was answering every email by hand. Most of what came in was routine: a limited set of request types, some with a receipt attached that someone had to open and check, each answered with a standard reply.
+          </p>
+          <p>
+            None of it was hard. All of it was constant, and routine work like that crowds out the cases that need real judgment.
+          </p>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white pt-6">A deliberately small job</h2>
+          <p>
+            The agent does not &ldquo;answer the customer.&rdquo; It has the smallest job I could give it. For each incoming email, it:
+          </p>
+          <ol class="space-y-3 pl-1">
+            {steps.map((step, i) => (
+              <li class="flex gap-4">
+                <span class="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-50 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 text-sm font-bold border border-accent-200/60 dark:border-accent-800/40">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p>
+            The model selects and fills. People wrote the words. Scoped that tightly, a small, inexpensive model is enough for the job.
+          </p>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white pt-6">What keeps it safe to run</h2>
+          <ul class="space-y-4 pl-1">
+            {safeguards.map((item) => (
+              <li class="flex gap-3">
+                <span class="text-accent-500 font-bold">&bull;</span>
+                <span><strong class="text-navy-900 dark:text-white">{item.title}</strong> {item.body}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white pt-6">The results</h2>
+          <p>
+            In its first five weeks of stable production, the agent handled <strong class="text-navy-900 dark:text-white">68% of 1,516 cases</strong> from start to finish, with no human review. Later, in a month with about 2,900 cases, it handled <strong class="text-navy-900 dark:text-white">about 76%</strong>.
+          </p>
+          <ul class="space-y-3 pl-1">
+            {results.map((result) => (
+              <li class="flex gap-3">
+                <span class="text-green-600 dark:text-green-400 font-bold">&#10003;</span>
+                <span>{result}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white pt-6">The fix that moved the number</h2>
+          <p>
+            Most of the jump from 70% to 76% came from one change, and it was not a smarter model.
+          </p>
+          <p>
+            The agent kept choking on messages it could not cleanly read. About 160 of them a month were landing on the team as broken &ldquo;AI error&rdquo; escalations. The obvious fix was a better model that fails less often. I changed the routing instead. Now, when the agent cannot read a message, it sends the customer a simple &ldquo;can you give me a bit more detail?&rdquo; and waits.
+          </p>
+          <p class="text-xl font-semibold text-navy-900 dark:text-white">
+            Those 160 errors a month dropped to two.
+          </p>
+
+          <figure class="my-2">
+            <img
+              src="/chart-ai-routing.png"
+              alt="Bar chart: broken AI-error escalations dropped from about 160 per month before the fix to 2 total after, with no change to the model."
+              width="1200"
+              height="1200"
+              class="w-full max-w-md mx-auto rounded-2xl border border-stone-200 dark:border-stone-800 shadow-sm"
+              loading="lazy"
+            />
+          </figure>
+
+          <p>
+            I wrote more about why this works in <a href="/guides/why-ai-agents-fail/" class="text-accent-600 dark:text-accent-400 font-medium hover:underline underline-offset-2">Why AI agents fail: scope, not intelligence</a>.
+          </p>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white pt-6">Would this work for your business?</h2>
+          <p>
+            It fits when most of what comes in falls into a handful of types and the answers are already written down somewhere. Appointment questions, order status, returns, quote requests, and intake forms are common examples. It does not fit when every request is different or every answer takes judgment.
+          </p>
+          <p>
+            A build like this for one workflow starts at $5,000 and usually takes three to six weeks. Most small business agents cost $5 to $50 a month to run. There is more on scope and pricing on the <a href="/ai-solutions/" class="text-accent-600 dark:text-accent-400 font-medium hover:underline underline-offset-2">AI and automation page</a>.
+          </p>
+
+          <p class="text-sm text-stone-500 dark:text-stone-400 pt-4 border-t border-stone-200 dark:border-stone-800">
+            These numbers come from a real system I built and run in production. Details about the business are left out on purpose.
+          </p>
+
+          <!-- CTA -->
+          <div class="mt-10 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-900/40 p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-white mb-3">Not sure you have a job narrow enough to automate?</h2>
+            <p class="text-base text-stone-600 dark:text-stone-400 mb-6">
+              That is what a first call is for. Thirty minutes, no pitch. I will tell you what is worth automating, what is not, and roughly what it would cost.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <Button href="/contact/?service=ai&source=case-study-support-agent" variant="primary" size="lg">Book a Free Call</Button>
+              <Button href="/audit/" variant="outline" size="lg">Take the Free Audit</Button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
