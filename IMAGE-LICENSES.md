@@ -8,18 +8,15 @@ it goes live. If an image is not listed, it does not ship.
 1. Prefer **CC0 / public domain** from a source that publishes a permanent, linkable
    record of the licence (Wikimedia Commons, Openverse). A memory of "it was on a
    free site" is not a record.
-2. **Avoid recognisable faces.** A free licence generally does not cover a person's
-   likeness without a model release, so scenes, objects and workspaces are the safer
-   choice for decorative imagery.
-3. **Avoid other companies' branding** in frame. Crop it out or pick another shot.
-4. Record the row below at download time: file, source page, creator, licence, date.
-5. Keep the original download alongside the record.
+2. **Avoid other companies' branding** in frame. Crop it out or pick another shot.
+3. Record the row below at download time: file, source page, creator, licence, date.
+4. Keep the original download alongside the record.
 
 ## Licensed third-party images
 
 All sourced from Wikimedia Commons, which carries the licence tag, upload history and,
 for imports, an archived copy of the original source page. All CC0 1.0
-(https://creativecommons.org/publicdomain/zero/1.0/). No people in frame in any of them.
+(https://creativecommons.org/publicdomain/zero/1.0/).
 
 | File | Used on | Commons source | Creator | Original | Added |
 |---|---|---|---|---|---|
