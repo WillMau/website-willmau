@@ -3,15 +3,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
+import { pricing } from '../config/pricing';
 
 const faqs = [
+  {
+    q: 'What can AI actually do for a small business?',
+    a: 'The repetitive work that follows a pattern: sorting and answering routine customer emails, replying to new leads within seconds, reading receipts and forms, and moving data between tools so nobody retypes it. One agent I built handles 76% of a customer service queue on its own. Anything that needs judgment still goes to a person.',
+  },
+  {
+    q: 'How much does an AI or automation project cost?',
+    a: 'A build for one specific workflow starts at $5,000, and most land between $5,000 and $15,000 depending on scope. If you are not sure where to start, an AI Opportunity Audit is $3,500 and gives you a prioritized plan with no commitment to build with me. Running costs are small: most small business agents cost $5 to $50 a month to operate.',
+  },
   {
     q: 'How much does a website cost?',
     a: 'You see a free, working mockup of your site before you pay anything. If you like it, the pages themselves are $250 to $500. Anything beyond that is quoted as a fixed-price add-on, so you only pay for what you actually need: forms, integrations and launch from $500, or custom app work like a content manager you can update yourself, which usually lands between $2,500 and $6,000. Moving an existing site off WordPress, Wix or Squarespace is quoted after a conversation, since no two migrations are alike. Keeping it running afterward is $100/year, or $400/year when there is custom software under it, and updates when you need them are $95/hour. Your domain always stays in your name. Larger operations, Salesforce, or automation work is quoted after a quick call.',
   },
   {
-    q: 'Do you work with businesses outside New York?',
-    a: 'Yes. Most of my work is remote, and I’ve supported teams across the U.S. and internationally.',
+    q: 'Where are you based, and do you work outside the Capital Region?',
+    a: 'I am based in Schenectady and work with small businesses in Albany, Troy, Saratoga Springs, and across the Capital Region. I am glad to meet in person. Most of the build work is remote, and I’ve supported teams across the U.S. and internationally.',
   },
   {
     q: 'We have Salesforce, but people don’t use it. Can you fix that?',
@@ -51,7 +60,7 @@ const faqSchema = JSON.stringify({
 
 <BaseLayout
   title="Home"
-  description="Websites for Capital Region small businesses that bring in customers, plus the operations behind them: automation, CRM, and lead follow-up. Schenectady NY."
+  description="AI agents and automation for small businesses in Albany, Schenectady and the Capital Region, plus the operations, Salesforce and website work around them."
 >
   <Header />
   <script type="application/ld+json" set:html={faqSchema} />
@@ -68,13 +77,13 @@ const faqSchema = JSON.stringify({
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
           <!-- Left column: Headline + proof -->
           <div class="text-center lg:text-left">
-            <p class="text-sm font-semibold uppercase tracking-wide text-accent-600 dark:text-accent-400 mb-4">Websites and operations for small business</p>
+            <p class="text-sm font-semibold uppercase tracking-wide text-accent-600 dark:text-accent-400 mb-4">AI, automation and operations for small business</p>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-navy-900 dark:text-white mb-6 leading-[1.1]">
-              A website that brings customers in.<br />
-              <span class="text-accent-600 dark:text-accent-400">And the systems to handle them.</span>
+              AI automation that handles the busywork.<br />
+              <span class="text-accent-600 dark:text-accent-400">So your team can do more.</span>
             </h1>
             <p class="text-lg sm:text-xl text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl lg:max-w-none mb-8">
-              I build fast, modern websites for local businesses, then help you run and grow: the automation, CRM, and follow-up that let you serve more customers without hiring more people. Fifteen years running operations, put to work for your business.
+              I build AI agents and automation for small businesses in Albany, Schenectady, and across the Capital Region: answering routine customer emails, replying to new leads, and moving data between the tools you already use. One agent I built handles 76% of a customer service queue on its own for less than a dollar a month. Fifteen years running operations, put to work for your business.
             </p>
 
             <!-- Proof bar inline -->
@@ -87,7 +96,7 @@ const faqSchema = JSON.stringify({
             </div>
 
             <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
-              <Button href="/contact/?service=website&source=homepage" variant="primary" size="lg">
+              <Button href="/contact/?service=ai&source=homepage" variant="primary" size="lg">
                 Book a Free Call
               </Button>
               <Button href="/work/" variant="outline" size="lg">
@@ -126,7 +135,7 @@ const faqSchema = JSON.stringify({
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           <div>
-            <div class="text-3xl sm:text-4xl font-bold text-accent-600 dark:text-accent-400 tabular-nums">68%</div>
+            <div class="text-3xl sm:text-4xl font-bold text-accent-600 dark:text-accent-400 tabular-nums">76%</div>
             <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">of a support queue automated with AI</p>
           </div>
           <div>
@@ -138,7 +147,7 @@ const faqSchema = JSON.stringify({
             <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">running revenue and operations</p>
           </div>
         </div>
-        <p class="text-center text-xs text-stone-500 dark:text-stone-400 mt-6">Real results from real projects. A website is where we start, not the whole story.</p>
+        <p class="text-center text-xs text-stone-500 dark:text-stone-400 mt-6">Real results from systems running in production today.</p>
       </div>
     </section>
 
@@ -154,14 +163,14 @@ const faqSchema = JSON.stringify({
           </h2>
           <div class="flex flex-wrap justify-center gap-3">
             {[
-              '\u201COur website is old and a little embarrassing\u201D',
-              '\u201CWe don\u2019t really have a website yet\u201D',
-              '\u201COur site just sits there \u2014 it doesn\u2019t bring in leads\u201D',
               '\u201CLeads come in and fall through the cracks\u201D',
+              '\u201CWe answer the same customer emails all day\u201D',
               '\u201CI\u2019m running ops, sales, and the back office myself\u201D',
               '\u201CWe\u2019re stuck in copy/paste between tools\u201D',
-              '\u201CSales doesn\u2019t see value in our CRM\u201D',
               '\u201COur process lives in people\u2019s heads\u201D',
+              '\u201CSales doesn\u2019t see value in our CRM\u201D',
+              '\u201COur website is old and a little embarrassing\u201D',
+              '\u201COur site just sits there, it doesn\u2019t bring in leads\u201D',
             ].map((problem) => (
               <span class="inline-block px-4 py-2.5 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm text-stone-600 dark:text-stone-300 shadow-sm hover:border-accent-300 dark:hover:border-accent-600 hover:shadow-md transition-all duration-200 cursor-default">
                 {problem}
@@ -181,7 +190,7 @@ const faqSchema = JSON.stringify({
               Take the Small Business Operations Self-Audit.
             </h3>
             <p class="text-stone-600 dark:text-stone-400 mb-5 leading-relaxed">
-              16 plain-spoken questions. Instant personalized diagnosis with your score, your weakest area, and what it&rsquo;s costing you in time and money. No email required to see your results.
+              12 plain-spoken questions. Instant personalized diagnosis with your score, your weakest area, and what it&rsquo;s costing you in time and money. No email required to see your results.
             </p>
             <a
               href="/audit/"
@@ -205,41 +214,41 @@ const faqSchema = JSON.stringify({
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <p class="text-sm font-semibold uppercase tracking-wide text-accent-600 dark:text-accent-400 mb-3">What I Do</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white mb-4">
-          Start with a website. Then build the business behind it.
+          Automate the busywork. Then fix the systems around it.
         </h2>
         <p class="text-lg text-stone-500 dark:text-stone-400 mb-14 max-w-2xl">
-          Most clients come to me for a website. What they stay for is everything behind it: the automation, systems, and follow-up that let a small business grow without drowning in the day-to-day. I spent 15 years running operations at growing companies. Now I put that to work for yours.
+          Most small businesses do not need more people. They need the repetitive work off their plate and systems that hold up when someone is out. Sometimes that takes AI. Often it takes a cleaner process, a CRM people actually use, or a website that does its job. I spent 15 years running operations at growing companies. Now I put that to work for yours.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
               label: 'START HERE',
-              title: 'Websites That Bring Leads In',
-              desc: 'A fast, modern site that captures customers instead of just sitting there \u2014 wired into the tools you actually use.',
-              items: ['Builds & refreshes', 'Forms + lead capture', 'Tracking + SEO basics', 'Easy handoff to non-technical owners'],
-              href: '/website-design/',
+              title: 'AI & Automation',
+              desc: 'AI agents and automation that take repetitive work off your team. If a simpler fix would do the job, I will tell you that instead.',
+              items: ['AI agents for repetitive work', 'Cross-tool workflow automation', 'Document & receipt processing', 'Internal AI assistants'],
+              href: '/ai-solutions/',
             },
             {
-              label: 'THEN: OPERATIONS',
+              label: 'OPERATIONS',
               title: 'Operations & Process',
               desc: 'Diagnose the bottleneck. Document the work. Replace the duct tape with systems that don\u2019t fall apart when someone goes on vacation.',
               items: ['Process diagnosis & redesign', 'Documentation & runbooks', 'Spreadsheets \u2192 real systems', 'Buy-vs-build advice'],
               href: '/operations/',
             },
             {
-              label: 'THEN: CRM + PIPELINE',
+              label: 'CRM + PIPELINE',
               title: 'Salesforce & Revenue Systems',
               desc: 'Make your CRM useful for sales: clear stages, clean data, lead routing that works, and dashboards owners actually look at.',
               items: ['Setup & cleanup', 'Lead routing & assignment', 'Pipeline + revenue dashboards', 'Data hygiene & permissions'],
               href: '/salesforce-consulting/',
             },
             {
-              label: 'THEN: AI + AUTOMATION',
-              title: 'AI & Automation',
-              desc: 'When the right answer is software, I build it. When the right answer is a vendor, I tell you that instead. AI is one tool \u2014 not the only one.',
-              items: ['AI agents for repetitive work', 'Cross-tool workflow automation', 'Document & receipt processing', 'Internal AI assistants'],
-              href: '/ai-solutions/',
+              label: 'WEBSITES',
+              title: 'Websites That Bring Leads In',
+              desc: 'A fast, modern site that captures customers instead of just sitting there, wired into the tools you actually use. You see a working mockup before you pay.',
+              items: ['Builds & refreshes', 'Forms + lead capture', 'Tracking + SEO basics', 'Easy handoff to non-technical owners'],
+              href: '/website-design/',
             },
           ].map((svc) => (
             <a href={svc.href} class="group block">
@@ -286,13 +295,35 @@ const faqSchema = JSON.stringify({
             </div>
             <div class="flex-1">
               <p class="text-sm font-semibold text-navy-900 dark:text-white">Need someone to own a project without hiring full-time?</p>
-              <p class="text-sm text-stone-500 dark:text-stone-400">I can be your part-time operations person for a few months &mdash; a big launch, moving to new software, rescuing a stalled project, or covering a gap. The experience of a full-time hire, only when you need it.</p>
+              <p class="text-sm text-stone-500 dark:text-stone-400">I can be your part-time operations person for a few months: a big launch, moving to new software, rescuing a stalled project, or covering a gap. The experience of a full-time hire, only when you need it.</p>
             </div>
             <div class="hidden sm:block text-accent-600 dark:text-accent-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
               Let&rsquo;s talk&ensp;&rarr;
             </div>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- CASE STUDY STRIP               -->
+    <!-- ============================= -->
+    <section class="py-8 sm:py-10 bg-navy-900 dark:bg-navy-950">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+          <div class="flex-shrink-0">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent-500 text-white">
+              Case study
+            </span>
+          </div>
+          <p class="flex-1 text-base sm:text-lg text-stone-200 leading-relaxed">
+            One AI agent I built handled <span class="text-white font-semibold">68% of a customer service queue in its first five weeks and handles 76% today</span>, for less than a dollar a month. See how it was scoped, tested, and rolled out.
+          </p>
+          <a href="/work/ai-customer-service-agent/" class="flex-shrink-0 inline-flex items-center gap-2 text-accent-300 hover:text-white font-medium text-sm whitespace-nowrap transition-colors">
+            Read the case study
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -413,21 +444,21 @@ const faqSchema = JSON.stringify({
     </section>
 
     <!-- ============================= -->
-    <!-- AI PROOF STRIP (compact)       -->
+    <!-- WEBSITES STRIP (compact)       -->
     <!-- ============================= -->
     <section class="py-8 sm:py-10 bg-navy-900 dark:bg-navy-950">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
           <div class="flex-shrink-0">
             <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent-500 text-white">
-              Also: the hard stuff
+              Just need a website?
             </span>
           </div>
           <p class="flex-1 text-base sm:text-lg text-stone-200 leading-relaxed">
-            Need more than a website? I once built a system that <span class="text-white font-semibold">automatically answered 2 out of every 3 customer emails</span> for a business &mdash; so a small team kept up without hiring. When you need the harder builds, I can do those too.
+            I build those too. You see a <span class="text-white font-semibold">free, working mockup before you pay anything</span>, and the pages themselves are {pricing.pages}.
           </p>
-          <a href="/work/" class="flex-shrink-0 inline-flex items-center gap-2 text-accent-300 hover:text-white font-medium text-sm whitespace-nowrap transition-colors">
-            See how
+          <a href="/website-design/" class="flex-shrink-0 inline-flex items-center gap-2 text-accent-300 hover:text-white font-medium text-sm whitespace-nowrap transition-colors">
+            See website design
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
           </a>
         </div>
@@ -460,7 +491,7 @@ const faqSchema = JSON.stringify({
                 <p>
                   I&rsquo;ve spent 15+ years in revenue operations, enablement, and business technology, most of it at
                   <a href="https://www.talentsmarteq.com" target="_blank" rel="noopener noreferrer" class="text-navy-800 dark:text-white font-semibold hover:text-accent-600 dark:hover:text-accent-400 underline underline-offset-2 transition-colors">TalentSmartEQ</a>,
-                  where I run the technical side of a global training organization. I help small businesses get the operations leadership they can&rsquo;t afford to hire full-time &mdash; Salesforce, AI, automation, reporting, and the day-to-day systems work in between.
+                  where I run the technical side of a global training organization. I help small businesses get the operations leadership they can&rsquo;t afford to hire full-time: Salesforce, AI, automation, reporting, and the day-to-day systems work in between.
                 </p>
                 <p>
                   I&rsquo;m not an agency. You work directly with me. I listen, map how your business really works, and build practical improvements you can own. Every project includes documentation and training so your team can run the system long after I&rsquo;m done.
@@ -513,7 +544,7 @@ const faqSchema = JSON.stringify({
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mx-auto text-center">
           <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Ready for a website that brings in customers?
+            Ready to get the busywork off your plate?
           </h2>
           <p class="text-lg text-navy-200 mb-10">
             30-minute free call. No pitch. Just a quick look at what&rsquo;s not working and a clear plan for what to do next.
