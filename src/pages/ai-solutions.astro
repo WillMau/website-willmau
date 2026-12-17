@@ -88,6 +88,10 @@ const packages = [
 
 const faqs = [
   {
+    question: 'Do you work with businesses in Albany and the Capital Region?',
+    answer: 'Yes. I am based in Schenectady and work with small businesses in Albany, Troy, Saratoga Springs, and across the Capital Region. I am glad to meet in person to walk through how your business runs, and most of the build work happens remotely. I also work with teams elsewhere in the U.S.'
+  },
+  {
     question: 'Do I need to use Salesforce to work with you?',
     answer: 'No. I build AI Agents on whatever platform makes sense for your business. HubSpot, Pipedrive, Zendesk, Help Scout, Zapier, Make, custom APIs, or just plain email. Salesforce is one option, not the requirement.'
   },
@@ -97,7 +101,7 @@ const faqs = [
   },
   {
     question: 'How much does an AI Agent actually cost to run?',
-    answer: 'Less than you think. The customer service agent I built handles 1,500+ cases per month for under $5/month in API costs. That is roughly $0.003 per case. Most small business agents run $5–50/month in operating costs.'
+    answer: 'Less than you think. The customer service agent I built handles 1,500+ cases per month for less than a dollar a month in API costs. That is less than a tenth of a cent per case. Most small business agents run $5–50/month in operating costs.'
   },
   {
     question: 'How do I trust an AI to run autonomously?',
@@ -125,16 +129,32 @@ const faqSchema = JSON.stringify({
     }
   }))
 });
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI & Automation for Small Business",
+  "serviceType": "AI automation consulting",
+  "description": "AI agents and workflow automation for small businesses: customer service automation, lead qualification and follow-up, document processing, and custom integrations.",
+  "url": "https://mauops.com/ai-solutions/",
+  "provider": { "@type": "ProfessionalService", "name": "Mau Consulting", "url": "https://mauops.com" },
+  "areaServed": ["Albany", "Schenectady", "Troy", "Saratoga Springs"].map((city) => ({
+    "@type": "City",
+    "name": city,
+    "containedInPlace": { "@type": "State", "name": "New York" }
+  }))
+});
 ---
 
 <BaseLayout
-  title="AI & Automation for Small Business | Capital Region NY"
+  title="AI & Automation for Small Business | Albany & Schenectady NY"
   brandSuffix={false}
-  description="Production AI agents and automation for small business: customer service, lead qualification, document processing, and integrations. Real systems, not demos."
+  description="AI agents and automation for small businesses in Albany, Schenectady and the Capital Region: customer service, lead follow-up, document processing. Not demos."
   pageLabel="AI & Automation"
 >
   <Header />
   <script type="application/ld+json" set:html={faqSchema} />
+  <script type="application/ld+json" set:html={serviceSchema} />
 
   <main>
     <!-- Hero -->
@@ -155,8 +175,12 @@ const faqSchema = JSON.stringify({
             AI &amp; Automation<br />Built For Small Businesses
           </h1>
 
-          <p class="text-xl sm:text-2xl text-stone-600 dark:text-stone-300 mb-8 animate-delay-300">
-            Real AI agents and cross-tool automation that handle real work. One agent I built handles <span class="font-bold text-accent-600 dark:text-accent-400">68% of customer service cases</span> end-to-end for under <span class="font-bold text-accent-600 dark:text-accent-400">$5/month</span>. Not slide decks. Not chatbots that hallucinate. Production systems your team can run.
+          <p class="text-xl sm:text-2xl text-stone-600 dark:text-stone-300 mb-4 animate-delay-300">
+            Real AI agents and cross-tool automation that handle real work. One agent I built handles <span class="font-bold text-accent-600 dark:text-accent-400">76% of customer service cases</span> end-to-end for under <span class="font-bold text-accent-600 dark:text-accent-400">$1/month</span>. Not slide decks. Not chatbots that hallucinate. Production systems your team can run.
+          </p>
+
+          <p class="text-base text-stone-500 dark:text-stone-400 mb-8">
+            Based in Schenectady, NY. I work with small businesses in Albany, Troy, Saratoga Springs, and across the Capital Region, in person or remote.
           </p>
 
           <div class="flex flex-wrap gap-4 justify-center" style="animation: fade-in-up 0.6s ease-out 0.4s both;">
@@ -204,15 +228,15 @@ const faqSchema = JSON.stringify({
               <div class="grid grid-cols-2 gap-3 mb-6">
                 <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4">
                   <div class="text-xs uppercase tracking-wide text-stone-300 mb-1">Volume</div>
-                  <div class="text-lg font-bold text-white">1,516 cases / 5wk</div>
+                  <div class="text-lg font-bold text-white">~2,900 cases / month</div>
                 </div>
                 <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4">
                   <div class="text-xs uppercase tracking-wide text-stone-300 mb-1">Operating Cost</div>
-                  <div class="text-lg font-bold text-white">~$4/month</div>
+                  <div class="text-lg font-bold text-white">Under $1/month</div>
                 </div>
                 <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4">
                   <div class="text-xs uppercase tracking-wide text-stone-300 mb-1">Cost Per Case</div>
-                  <div class="text-lg font-bold text-white">$0.003</div>
+                  <div class="text-lg font-bold text-white">Under $0.001</div>
                 </div>
                 <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4">
                   <div class="text-xs uppercase tracking-wide text-stone-300 mb-1">Capabilities</div>
@@ -221,18 +245,23 @@ const faqSchema = JSON.stringify({
               </div>
 
               <p class="text-sm text-stone-300 italic">
-                You read that right. Less than five dollars a month replaces hours of repetitive customer service work. Per case it costs about a third of a cent.
+                You read that right. Less than a dollar a month replaces hours of repetitive customer service work. Per case it costs less than a tenth of a cent.
               </p>
+
+              <a href="/work/ai-customer-service-agent/" class="mt-5 inline-flex items-center gap-2 text-accent-300 hover:text-white font-medium text-sm transition-colors">
+                Read the full case study
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </a>
             </div>
 
             <div class="lg:col-span-2 flex items-center justify-center">
               <div class="text-center bg-white/10 backdrop-blur-sm border-2 border-accent-400/50 rounded-2xl p-8 w-full">
                 <div class="text-xs uppercase tracking-widest text-accent-300 font-bold mb-3">Headline Result</div>
-                <div class="text-7xl sm:text-8xl font-black text-white leading-none mb-2">68<span class="text-accent-400">%</span></div>
+                <div class="text-7xl sm:text-8xl font-black text-white leading-none mb-2">76<span class="text-accent-400">%</span></div>
                 <div class="text-lg font-semibold text-white mb-1">Cases Auto-Handled</div>
                 <div class="text-sm text-stone-300">end-to-end, no human review</div>
                 <div class="mt-6 pt-6 border-t border-white/20">
-                  <div class="text-xs text-stone-300">5 weeks of stable production data</div>
+                  <div class="text-xs text-stone-300">up from 68% in its first five weeks</div>
                 </div>
               </div>
             </div>

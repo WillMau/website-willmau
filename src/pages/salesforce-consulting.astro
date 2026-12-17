@@ -91,6 +91,10 @@ const packages = [
 
 const faqs = [
   {
+    question: 'Do you work with businesses in Albany and the Capital Region?',
+    answer: 'Yes. I am based in Schenectady and work as a Salesforce consultant for small and mid-size businesses in Albany, Troy, Saratoga Springs, and across the Capital Region. I can meet in person to review your org and your process, and most of the build work happens remotely. I also work with teams elsewhere in the U.S.'
+  },
+  {
     question: 'Do you work with Salesforce Classic or Lightning?',
     answer: 'Primarily Lightning Experience, which is Salesforce\'s modern interface. If you\'re still on Classic, I can help you plan and execute a migration.'
   },
@@ -124,16 +128,32 @@ const faqSchema = JSON.stringify({
     }
   }))
 });
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Salesforce Consulting for Small Business",
+  "serviceType": "Salesforce consulting",
+  "description": "Salesforce setup, cleanup, lead routing, pipeline dashboards, reporting, and AI-powered automation for small and mid-size businesses.",
+  "url": "https://mauops.com/salesforce-consulting/",
+  "provider": { "@type": "ProfessionalService", "name": "Mau Consulting", "url": "https://mauops.com" },
+  "areaServed": ["Albany", "Schenectady", "Troy", "Saratoga Springs"].map((city) => ({
+    "@type": "City",
+    "name": city,
+    "containedInPlace": { "@type": "State", "name": "New York" }
+  }))
+});
 ---
 
 <BaseLayout
-  title="Salesforce Consulting for Small Business | Schenectady"
+  title="Salesforce Consultant | Albany & Schenectady NY"
   brandSuffix={false}
-  description="Certified Salesforce Administrator building revenue systems your team will actually use. CRM setup, dashboards, lead routing, and reporting. Capital Region."
+  description="Salesforce consultant and certified administrator for small businesses in Albany, Schenectady and the Capital Region. CRM setup, lead routing, dashboards."
   pageLabel="Salesforce & Revenue Systems"
 >
   <Header />
   <script type="application/ld+json" set:html={faqSchema} />
+  <script type="application/ld+json" set:html={serviceSchema} />
 
   <main>
   <!-- Hero Section -->
@@ -176,8 +196,12 @@ const faqSchema = JSON.stringify({
           Salesforce &amp; Revenue Systems<br />Your Team Will Actually Use
         </h1>
 
-        <p class="text-xl sm:text-2xl text-stone-600 dark:text-stone-300 mb-8 animate-delay-300">
+        <p class="text-xl sm:text-2xl text-stone-600 dark:text-stone-300 mb-4 animate-delay-300">
           Clean CRM setup, lead routing that works, pipeline dashboards owners trust, and AI-powered automation where it earns its keep.
+        </p>
+
+        <p class="text-base text-stone-500 dark:text-stone-400 mb-8">
+          Salesforce consulting for small businesses in Albany, Schenectady, and across the Capital Region. Based in Schenectady, in person or remote.
         </p>
 
         <div class="flex flex-wrap gap-4 justify-center" style="animation: fade-in-up 0.6s ease-out 0.4s both;">
