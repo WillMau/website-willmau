@@ -79,7 +79,8 @@ our own. That limits what we could stop others doing with them; it creates no ex
 |---|---|
 | `public/william-mau-headshot.jpg` | Own photo |
 | `public/favicon-*.png`, `public/apple-touch-icon.png`, `public/mau-consulting-favicon-*.png` | Own brand assets |
-| `public/og-home.jpg`, `og-ai-agent-scoped.png`, `og-image-converter.png`, `og-qr-generator.png` | Own artwork, graphics only |
+| `public/og-home-ai.jpg` | Own artwork, graphics only. Rendered at 1200x630 from `Images/og-home-ai.html` |
+| `public/og-ai-agent-scoped.png`, `og-image-converter.png`, `og-qr-generator.png` | Own artwork, graphics only |
 | `public/chart-ai-routing.png` | Own artwork |
 | `public/salesforce-admin-badge.png` | Salesforce certification badge, issued to William |
 | `public/portfolio/*` | Client logos, shown with the client's permission |

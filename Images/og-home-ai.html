@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  Source for public/og-home-ai.jpg, the default share card for mauops.com.
+  Own artwork, graphics only. To regenerate: open at exactly 1200x630 and
+  screenshot (headless Edge: -headless=new -window-size=1200,630 -screenshot),
+  then save as JPEG.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mau Consulting share card</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(900px 520px at 78% 12%, rgba(42, 78, 122, 0.55), transparent 70%),
+      linear-gradient(160deg, #16314f 0%, #102a43 45%, #0c2036 100%);
+    position: relative;
+  }
+  /* faint dot grid, as on the earlier card */
+  body::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
+    background-size: 34px 34px;
+  }
+  .wrap { position: absolute; inset: 0; padding: 64px 70px 0 70px; }
+
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .tile {
+    width: 52px; height: 52px; border-radius: 12px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900; font-size: 27px; letter-spacing: -1px;
+    color: #102a43;
+  }
+  .tile span { color: #ec6249; }
+  .name { font-weight: 700; font-size: 25px; letter-spacing: 5px; }
+
+  h1 {
+    margin-top: 66px;
+    width: 640px;
+    font-family: "Segoe UI Black", "Segoe UI", sans-serif;
+    font-weight: 900; font-size: 64px; line-height: 1.12; letter-spacing: -1.2px;
+  }
+  h1 span { color: #ec6249; }
+
+  .sub {
+    margin-top: 26px; width: 600px;
+    font-size: 26px; line-height: 1.38; color: #a9bdd6;
+  }
+
+  .foot { position: absolute; left: 70px; bottom: 62px; font-size: 21px; color: #a9bdd6; }
+  .foot b { color: #fff; font-weight: 700; }
+  .foot i { font-style: normal; margin: 0 12px; opacity: 0.7; }
+
+  /* right: a queue of requests, most of them already handled */
+  .panel {
+    position: absolute; right: 70px; top: 176px;
+    width: 340px; border-radius: 18px; background: #fff; overflow: hidden;
+    box-shadow: 0 30px 60px rgba(4, 14, 28, 0.45);
+  }
+  .bar { height: 40px; background: #eef2f7; display: flex; align-items: center; gap: 9px; padding-left: 18px; }
+  .bar u { width: 11px; height: 11px; border-radius: 50%; background: #cbd6e4; display: block; }
+  .bar u:first-child { background: #ec6249; }
+  .rows { padding: 18px 20px 22px; display: grid; gap: 12px; }
+  .row {
+    display: flex; align-items: center; gap: 14px;
+    background: #f3f6fa; border-radius: 12px; padding: 13px 14px;
+  }
+  .row .dot { width: 30px; height: 30px; border-radius: 50%; background: #dbe4ef; flex: none; }
+  .row .lines { flex: 1; display: grid; gap: 7px; }
+  .row .lines s { display: block; height: 8px; border-radius: 4px; background: #d5dfeb; }
+  .row .lines s:last-child { width: 62%; background: #e1e8f1; }
+  .badge {
+    width: 30px; height: 30px; border-radius: 50%; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: #ec6249;
+  }
+  .badge svg { width: 16px; height: 16px; }
+  .row.person { background: #fff; outline: 2px dashed #cbd6e4; outline-offset: -2px; }
+  .row.person .badge { background: #102a43; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="tile">M<span>i</span></div>
+      <div class="name">MAU CONSULTING</div>
+    </div>
+
+    <h1>AI automation that <span>handles the busywork.</span></h1>
+    <p class="sub">AI agents and automation, plus the systems behind them, for small businesses.</p>
+
+    <div class="foot"><b>mauops.com</b><i>&middot;</i>Albany, Schenectady &amp; the Capital Region, NY</div>
+
+    <div class="panel" aria-hidden="true">
+      <div class="bar"><u></u><u></u><u></u></div>
+      <div class="rows">
+        <div class="row"><div class="dot"></div><div class="lines"><s></s><s></s></div>
+          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l2.9 2.9 6.1-6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="row"><div class="dot"></div><div class="lines"><s></s><s></s></div>
+          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l2.9 2.9 6.1-6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="row"><div class="dot"></div><div class="lines"><s></s><s></s></div>
+          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l2.9 2.9 6.1-6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="row person"><div class="dot"></div><div class="lines"><s></s><s></s></div>
+          <div class="badge"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.4" r="2.6" fill="#fff"/><path d="M2.9 13.6c.5-2.7 2.6-4.1 5.1-4.1s4.6 1.4 5.1 4.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
